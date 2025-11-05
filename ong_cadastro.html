@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cadastre-se como voluntário ou doador do Instituto Esperança Viva">
+    <meta name="keywords" content="cadastro, voluntário, doador, ONG, Instituto Esperança Viva">
+    <title>Cadastro - Instituto Esperança Viva</title>
+    <style>
+        /* Estilos para máscaras visuais dos inputs */
+        input:invalid {
+            border-color: #dc3545;
+        }
+        input:valid {
+            border-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>Instituto Esperança Viva</h1>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="introducao-cadastro">
+            <h2>Cadastro de Voluntários e Doadores</h2>
+            <img src="imagens/cadastro-banner.jpg" alt="Pessoas preenchendo formulário de cadastro" width="1000" height="400">
+            <p>Faça parte da nossa rede de transformação social! Preencha o formulário abaixo para se cadastrar como voluntário ou doador do Instituto Esperança Viva.</p>
+        </section>
+
+        <section id="formulario-cadastro">
+            <h3>Formulário de Cadastro</h3>
+            
+            <form action="processa_cadastro.php" method="post" id="formCadastro">
+                
+                <fieldset>
+                    <legend>Dados Pessoais</legend>
+                    
+                    <p>
+                        <label for="nome">Nome Completo: <abbr title="Campo obrigatório">*</abbr></label>
+                        <input 
+                            type="text" 
+                            id="nome" 
+                            name="nome" 
+                            required 
+                            minlength="3" 
+                            maxlength="100"
+                            placeholder="Digite seu nome completo"
+                            autocomplete="name">
+                    </p>
+
+                    <p>
+                        <label for="email">E-mail: <abbr title="Campo obrigatório">*</abbr></label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            placeholder="seuemail@exemplo.com"
+                            autocomplete="email">
+                    </p>
+
+                    <p>
+                        <label for="cpf">CPF: <abbr title="Campo obrigatório">*</abbr></label>
+                        <input 
+                            type="text" 
+                            id="cpf" 
+                            name="cpf" 
+                            required 
+                            pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
+                            placeholder="000.000.000-00"
+                            maxlength="14"
+                            title="Digite o CPF no formato: 000.000.000-00">
+                        <small>Formato: 000.000.000-00</small>
+                    </p>
+
+                    <p>
+                        <label for="telefone">Telefone: <abbr title="Campo obrigatório">*</abbr></label>
+                        <input 
+                            type="tel" 
+                            id="telefone" 
+                            name="telefone" 
+                            required 
+                            pattern="\(\d{2}\) \d{4,5}-\d{4}"
+                            placeholder="(00) 00000-0000"
+                            maxlength="15"
+                            title="Digite o telefone no formato: (00) 00000-0000"
+                            autocomplete="tel">
+                        <small>Formato: (00) 00000-0000</small>
+                    </p>
+
+                    <p>
+                        <label for="dataNascimento">Data de Nascimento: <abbr title="Campo obrigatório">*</abbr></label>
+                        <input 
+                            type="date" 
+                            id="dataNascimento" 
+                            name="dataNascimento" 
+                            required 
+                            min="1924-01-01" 
+                            max="2008-12-31"
+                            autocomplete="bday">
+                        <small>Você deve ter pelo menos 16 anos</small>
+                    </p>
+
+                    <p>
+                        <label for="genero">Gênero:</label>
+                        <select id="genero" name="genero">
+                            <option value="">Selecione</option>
+                            <option value="feminino">Feminino</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="nao-binario">Não-binário</option>
+                            <option value="prefiro-nao-informar">Prefiro não informar</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Endereço</legend>
+                    
+                    <p>
+                        <label for="cep">CEP: <abbr title="Campo obrigatório">*</abbr></label>
+                        <input 
+                            type="text" 
+                            id="cep" 
+                            name="cep" 
+                            required 
+                            pattern="\d{5}-\d{3}"
+                            placeholder="00000-000"
+                            maxlength="9"
+                            title="Digite o CEP no formato: 00000-000"
+                            autocomplete="postal-code">
+                        <small>Formato: 00000-000</small>
+                    </p>
+
+                    <p>
+                        <label for="endereco">Endereço: <abbr title="Campo obrigatório">*</abbr></label>
+                        <input 
+                            type="text" 
+                            id="endereco" 
+                            name="endereco" 
+                            required 
+                            placeholder="Rua, Avenida, etc."
+                            autocomplete="street-address">
+                    </p>
+
+                    <p>
+                        <label for="numero">Número:</label>
+                        <input 
+                            type="text" 
+                            id="numero" 
+                            name="numero" 
+                            placeholder="123">
+                    </p>
+
+                    <p>
+                        <label for="complemento">Complemento:</label>
+                        <input 
+                            type="text" 
+                            id="complemento" 
+                            name="complemento" 
+                            placeholder="Apto, Bloco, etc.">
+                    </p>
+
+                    <p>
+                        <label for="bairro">Bairro: <abbr title="Campo obrigatório">*</abbr></label>
+                        <input 
+                            type="text" 
+                            id="bairro" 
+                            name="bairro" 
+                            required 
+                            placeholder="Nome do bairro">
+                    </p>
+
+                    <p>
+                        <label for="cidade">Cidade: <abbr title="Campo obrigatório">*</abbr></label>
+                        <input 
+                            type="text" 
+                            id="cidade" 
+                            name="cidade" 
+                            required 
+                            placeholder="Nome da cidade"
+                            autocomplete="address-level2">
+                    </p>
+
+                    <p>
+                        <label for="estado">Estado: <abbr title="Campo obrigatório">*</abbr></label>
+                        <select id="estado" name="estado" required autocomplete="address-level1">
+                            <option value="">Selecione</option>
+                            <option value="AC">Acre</option>
+                            <option value="AL">Alagoas</option>
+                            <option value="AP">Amapá</option>
+                            <option value="AM">Amazonas</option>
+                            <option value="BA">Bahia</option>
+                            <option value="CE">Ceará</option>
+                            <option value="DF">Distrito Federal</option>
+                            <option value="ES">Espírito Santo</option>
+                            <option value="GO">Goiás</option>
+                            <option value="MA">Maranhão</option>
+                            <option value="MT">Mato Grosso</option>
+                            <option value="MS">Mato Grosso do Sul</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="PA">Pará</option>
+                            <option value="PB">Paraíba</option>
+                            <option value="PR">Paraná</option>
+                            <option value="PE">Pernambuco</option>
+                            <option value="PI">Piauí</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="RN">Rio Grande do Norte</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                            <option value="RO">Rondônia</option>
+                            <option value="RR">Roraima</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="SP">São Paulo</option>
+                            <option value="SE">Sergipe</option>
+                            <option value="TO">Tocantins</option>
+                        </select>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Tipo de Cadastro</legend>
+                    
+                    <p>
+                        <span>Como você deseja contribuir? <abbr title="Campo obrigatório">*</abbr></span>
+                    </p>
+                    
+                    <p>
+                        <input 
+                            type="checkbox" 
+                            id="voluntario" 
+                            name="tipoContribuicao" 
+                            value="voluntario">
+                        <label for="voluntario">Quero ser voluntário</label>
+                    </p>
+
+                    <p>
+                        <input 
+                            type="checkbox" 
+                            id="doador" 
+                            name="tipoContribuicao" 
+                            value="doador">
+                        <label for="doador">Quero ser doador</label>
+                    </p>
+
+                    <p>
+                        <input 
+                            type="checkbox" 
+                            id="ambos" 
+                            name="tipoContribuicao" 
+                            value="ambos">
+                        <label for="ambos">Quero ser voluntário e doador</label>
+                    </p>
+                </fieldset>
+
+                <fieldset id="secaoVoluntario" style="display:none;">
+                    <legend>Informações de Voluntariado</legend>
+                    
+                    <p>
+                        <label for="areaInteresse">Área de Interesse:</label>
+                        <select id="areaInteresse" name="areaInteresse" multiple size="5">
+                            <option value="educacao">Educação (Reforço Escolar)</option>
+                            <option value="profissionalizante">Cursos Profissionalizantes</option>
+                            <option value="cultura">Arte e Cultura</option>
+                            <option value="esporte">Esporte</option>
+                            <option value="administrativo">Administrativo</option>
+                            <option value="comunicacao">Comunicação</option>
+                            <option value="captacao">Captação de Recursos</option>
+                        </select>
+                        <small>Mantenha Ctrl pressionado para selecionar múltiplas opções</small>
+                    </p>
+
+                    <p>
+                        <label for="disponibilidade">Disponibilidade semanal:</label>
+                        <select id="disponibilidade" name="disponibilidade">
+                            <option value="">Selecione</option>
+                            <option value="2-4">2 a 4 horas</option>
+                            <option value="4-8">4 a 8 horas</option>
+                            <option value="8-12">8 a 12 horas</option>
+                            <option value="12+">Mais de 12 horas</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="experiencia">Experiência Prévia:</label>
+                        <textarea 
+                            id="experiencia" 
+                            name="experiencia" 
+                            rows="4" 
+                            cols="50"
+                            placeholder="Conte-nos sobre sua experiência com voluntariado ou áreas relacionadas (opcional)"
+                            maxlength="500"></textarea>
+                        <small>Máximo 500 caracteres</small>
+                    </p>
+
+                    <p>
+                        <span>Dias da semana disponíveis:</span>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="seg" name="diasDisponiveis" value="segunda">
+                        <label for="seg">Segunda-feira</label>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="ter" name="diasDisponiveis" value="terca">
+                        <label for="ter">Terça-feira</label>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="qua" name="diasDisponiveis" value="quarta">
+                        <label for="qua">Quarta-feira</label>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="qui" name="diasDisponiveis" value="quinta">
+                        <label for="qui">Quinta-feira</label>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="sex" name="diasDisponiveis" value="sexta">
+                        <label for="sex">Sexta-feira</label>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="sab" name="diasDisponiveis" value="sabado">
+                        <label for="sab">Sábado</label>
+                    </p>
+
+                    <p>
+                        <label for="turno">Turno preferencial:</label>
+                        <input type="radio" id="manha" name="turno" value="manha">
+                        <label for="manha">Manhã</label>
+                        
+                        <input type="radio" id="tarde" name="turno" value="tarde">
+                        <label for="tarde">Tarde</label>
+                        
+                        <input type="radio" id="noite" name="turno" value="noite">
+                        <label for="noite">Noite</label>
+                    </p>
+                </fieldset>
+
+                <fieldset id="secaoDoador" style="display:none;">
+                    <legend>Informações de Doação</legend>
+                    
+                    <p>
+                        <label for="tipoDoacao">Tipo de Doação:</label>
+                        <select id="tipoDoacao" name="tipoDoacao">
+                            <option value="">Selecione</option>
+                            <option value="unica">Doação Única</option>
+                            <option value="mensal">Doação Mensal (Recorrente)</option>
+                            <option value="materiais">Doação de Materiais</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="valorDoacao">Valor da Doação (R$):</label>
+                        <input 
+                            type="number" 
+                            id="valorDoacao" 
+                            name="valorDoacao" 
+                            min="10" 
+                            max="1000000" 
+                            step="10"
+                            placeholder="0,00">
+                        <small>Valor mínimo: R$ 10,00</small>
+                    </p>
+
+                    <p>
+                        <span>Projeto de interesse para doação:</span>
+                    </p>
+                    <p>
+                        <input type="radio" id="qualquerProjeto" name="projetoDoacao" value="qualquer" checked>
+                        <label for="qualquerProjeto">Qualquer projeto (onde houver mais necessidade)</label>
+                    </p>
+                    <p>
+                        <input type="radio" id="educacao" name="projetoDoacao" value="educacao">
+                        <label for="educacao">Educação que Transforma</label>
+                    </p>
+                    <p>
+                        <input type="radio" id="profissional" name="projetoDoacao" value="profissional">
+                        <label for="profissional">Futuro Profissional</label>
+                    </p>
+                    <p>
+                        <input type="radio" id="cultura" name="projetoDoacao" value="cultura">
+                        <label for="cultura">Arte e Cultura na Comunidade</label>
+                    </p>
+                    <p>
+                        <input type="radio" id="esporte" name="projetoDoacao" value="esporte">
+                        <label for="esporte">Esporte e Cidadania</label>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Como nos conheceu?</legend>
+                    
+                    <p>
+                        <label for="comoConheceu">Como conheceu o Instituto Esperança Viva?</label>
+                        <select id="comoConheceu" name="comoConheceu">
+                            <option value="">Selecione</option>
+                            <option value="redes-sociais">Redes Sociais</option>
+                            <option value="indicacao">Indicação de amigos/familiares</option>
+                            <option value="site">Busca na internet</option>
+                            <option value="midia">Mídia (TV, rádio, jornal)</option>
+                            <option value="evento">Evento/Palestra</option>
+                            <option value="escola">Escola/Universidade</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Mensagem (Opcional)</legend>
+                    
+                    <p>
+                        <label for="mensagem">Deixe uma mensagem ou comentário:</label>
+                        <textarea 
+                            id="mensagem" 
+                            name="mensagem" 
+                            rows="5" 
+                            cols="50"
+                            placeholder="Compartilhe conosco suas motivações, dúvidas ou sugestões..."
+                            maxlength="1000"></textarea>
+                        <small>Máximo 1000 caracteres</small>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Termos e Condições</legend>
+                    
+                    <p>
+                        <input 
+                            type="checkbox" 
+                            id="termos" 
+                            name="termos" 
+                            required>
+                        <label for="termos">
+                            Li e aceito os <a href="#" target="_blank">termos de uso</a> e a 
+                            <a href="#" target="_blank">política de privacidade</a> 
+                            <abbr title="Campo obrigatório">*</abbr>
+                        </label>
+                    </p>
+
+                    <p>
+                        <input 
+                            type="checkbox" 
+                            id="newsletter" 
+                            name="newsletter" 
+                            checked>
+                        <label for="newsletter">
+                            Desejo receber newsletters com novidades e informações sobre os projetos
+                        </label>
+                    </p>
+
+                    <p>
+                        <input 
+                            type="checkbox" 
+                            id="lgpd" 
+                            name="lgpd" 
+                            required>
+                        <label for="lgpd">
+                            Autorizo o tratamento dos meus dados pessoais conforme a LGPD 
+                            <abbr title="Campo obrigatório">*</abbr>
+                        </label>
+                    </p>
+                </fieldset>
+
+                <p>
+                    <button type="submit">Enviar Cadastro</button>
+                    <button type="reset">Limpar Formulário</button>
+                </p>
+
+                <p>
+                    <small><abbr title="Campo obrigatório">*</abbr> Campos obrigatórios</small>
+                </p>
+            </form>
+        </section>
+
+        <section id="informacoes-adicionais">
+            <h3>Informações Importantes</h3>
+            
+            <article>
+                <h4>Proteção de Dados</h4>
+                <p>Seus dados pessoais são tratados com total segurança e confidencialidade, em conformidade com a Lei Geral de Proteção de Dados (LGPD). Utilizamos suas informações exclusivamente para fins de gestão de voluntariado e relacionamento com doadores.</p>
+            </article>
+
+            <article>
+                <h4>Próximos Passos</h4>
+                <ol>
+                    <li>Após o envio do cadastro, você receberá um e-mail de confirmação</li>
+                    <li>Nossa equipe analisará seu perfil em até 5 dias úteis</li>
+                    <li>Entraremos em contato para agendar uma entrevista ou orientar sobre as doações</li>
+                    <li>Para voluntários: agendaremos o treinamento inicial</li>
+                    <li>Bem-vindo(a) à família Esperança Viva!</li>
+                </ol>
+            </article>
+
+            <article>
+                <h4>Dúvidas?</h4>
+                <p>Se você tiver qualquer dúvida sobre o processo de cadastro, entre em contato conosco:</p>
+                <ul>
+                    <li>E-mail: <a href="mailto:cadastro@esperancaviva.org.br">cadastro@esperancaviva.org.br</a></li>
+                    <li>Telefone: <a href="tel:+551134567890">(11) 3456-7890</a></li>
+                    <li>WhatsApp: <a href="https://wa.me/5511987654321">(11) 98765-4321</a></li>
+                </ul>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <section>
+            <h3>Instituto Esperança Viva</h3>
+            <p>&copy; 2024 Instituto Esperança Viva - CNPJ: 12.345.678/0001-90</p>
+            <p>Todos os direitos reservados</p>
+        </section>
+        
+        <nav>
+            <h4>Links Rápidos</h4>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="projetos.html">Projetos</a></li>
+                <li><a href="cadastro.html">Cadastre-se</a></li>
+            </ul>
+        </nav>
+    </footer>
+
+    <script>
+        // Script para aplicar máscaras nos inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            // Máscara de CPF
+            const cpfInput = document.getElementById('cpf');
+            cpfInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 11) {
+                    value = value.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+                    e.target.value = value;
+                }
+            });
+
+            // Máscara de Telefone
+            const telefoneInput = document.getElementById('telefone');
+            telefoneInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 11) {
+                    if (value.length <= 10) {
+                        value = value.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
+                    } else {
+                        value = value.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+                    }
+                    e.target.value = value;
+                }
+            });
+
+            // Máscara de CEP
+            const cepInput = document.getElementById('cep');
+            cepInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length <= 8) {
+                    value = value.replace(/(\d{5})(\d{3})/, '$1-$2');
+                    e.target.value = value;
+                }
+            });
+
+            // Mostrar/ocultar seções baseadas no tipo de contribuição
+            const checkboxes = document.querySelectorAll('input[name="tipoContribuicao"]');
+            const secaoVoluntario = document.getElementById('secaoVoluntario');
+            const secaoDoador = document.getElementById('secaoDoador');
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const voluntarioChecked = document.getElementById('voluntario').checked;
+                    const doadorChecked = document.getElementById('doador').checked;
+                    const ambosChecked = document.getElementById('ambos').checked;
+
+                    secaoVoluntario.style.display = (voluntarioChecked || ambosChecked) ? 'block' : 'none';
+                    secaoDoador.style.display = (doadorChecked || ambosChecked) ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
